@@ -1,0 +1,33 @@
+{
+  "name": "automation-exercise-framework",
+  "version": "1.0.0",
+  "description": "Production-style Playwright automation framework for automationexercise.com, built with Page Object Model.",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "report": "playwright show-report reports/html-report",
+    "codegen": "playwright codegen https://automationexercise.com"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "qa",
+    "e2e",
+    "pom"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@playwright/test": "^1.48.0",
+    "dotenv": "^16.6.1"
+  }
+}
