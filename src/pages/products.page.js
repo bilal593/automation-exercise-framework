@@ -19,6 +19,11 @@ class ProductsPage extends BasePage {
     this.productAvailability = page.getByText('Availability:');
     this.productCondition = page.getByText('Condition:');
     this.productBrand = page.getByText('Brand:');
+    //Search products locators
+    this.searchInput = page.locator('input#search_product');
+    this.searchSubmit = page.locator('button#submit_search');
+    this.searchProductsText = page.getByRole('heading', { name: 'Searched Products' });
+    this.totalSearchedProducts = page.locator('.productinfo');
 }
 
 async openProductsPage(){
@@ -38,6 +43,20 @@ async isDetailsPageVisible(){
     const isConditionVisible = await this.productCondition.isVisible();
     const isBrandVisible = await this.productBrand.isVisible();
     return isCategoryVisible && isPriceVisible && isAvailabilityVisible && isConditionVisible && isBrandVisible;
+}
+
+//Search products
+async searchProducts(productKeyword){
+    await this.searchInput.fill(productKeyword);
+    await this.searchSubmit.click();
+}
+
+async isSearchedProductsVisible(){
+    return this.searchProductsText.isVisible();
+}
+async searchedProductsCount(){
+    return this.totalSearchedProducts.count();
+
 }
 
 }
