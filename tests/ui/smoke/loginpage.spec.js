@@ -24,7 +24,7 @@ test.describe('LoginPage @smoke', () => {
     expect(loginMessage).toBe(true);
   });
 
-  test.only('Test Case 4: Logout User', async({loginPage})=>{
+  test('Test Case 4: Logout User', async({loginPage})=>{
     await loginPage.login(env.testUserEmail, env.testUserPassword);
     await loginPage.header.logout();
     const isLoggedIn = await loginPage.header.isLoggedIn();
