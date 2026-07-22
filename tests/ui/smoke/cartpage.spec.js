@@ -16,6 +16,13 @@ test('Test Case 12-A: Add Products and verify in cart page', async ({productsPag
     expect(firstProductName).toBeTruthy();
     expect(firstProductPrice).toContain('Rs.');
     expect(firstProductQuantity).toBe('1');
-    expect(firstProductTotal).toContain('Rs.');
+    expect(firstProductTotal).toContain('Rs.')
+});
 
+test.only('Test Case 17: Remove Products From Cart', async({productsPage,cartPage})=>{
+    await productsPage.addProductsToCardByIndex(0);
+    await productsPage.goToCartFromModal();
+
+    await cartPage.removeProductInRow(0);
+    await expect(cartPage.cartRows).toHaveCount(0);
 });

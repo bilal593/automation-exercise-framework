@@ -10,6 +10,7 @@ class CartPage extends BasePage {
     this.header = new HeaderComponent(page);
     //locators
     this.cartRows = page.locator('#cart_info_table tbody tr');
+     this.cartIsEmpty = page.getByText('Cart is empty!');
 
     }
     //methods
@@ -39,6 +40,9 @@ class CartPage extends BasePage {
     async removeProductInRow(index){
         const row = this.cartRows.nth(index);
         await row.locator('.cart_quantity_delete').click();
+    }
+    async isCartEmpty(){
+        return await this.cartIsEmpty.isVisible();
     }
 }
 module.exports = { CartPage };
