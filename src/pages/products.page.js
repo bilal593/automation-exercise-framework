@@ -24,6 +24,10 @@ class ProductsPage extends BasePage {
     this.searchSubmit = page.locator('button#submit_search');
     this.searchProductsText = page.getByRole('heading', { name: 'Searched Products' });
     this.totalSearchedProducts = page.locator('.productinfo');
+    //products cards locators
+    this.productsCards = page.locator('.product-image-wrapper');
+    this.continueShoppingBtn = page.getByRole('button',{name:'Continue Shopping'});
+    this.viewCartLink = page.getByRole('link',{name:'View Cart'});
 }
 
 async openProductsPage(){
@@ -57,6 +61,20 @@ async isSearchedProductsVisible(){
 async searchedProductsCount(){
     return this.totalSearchedProducts.count();
 
+}
+//Add Products to cart
+async addProductsToCardByIndex(index){
+    const card = this.productsCards.nth(index);
+    await card.hover();
+    await card.getByText('Add to cart').first().click();
+}
+
+async clickContinueShopping(){
+    await this.continueShoppingBtn.click();
+}
+
+async goToCartFromModal(){
+    await this.viewCartLink.click();
 }
 
 }
