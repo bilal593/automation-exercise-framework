@@ -5,6 +5,8 @@ const { SignUpPage } = require('../pages/signup.page');
 const { ContactUsPage } = require('../pages/contactus.page');
 const { ProductsPage } = require('../pages/products.page');
 const {CartPage} = require('../pages/cart.page');
+const { CheckoutPage } = require('../pages/checkout.page');
+const { PaymentPage } = require('../pages/payment.page');
 
 /**
  * Extends Playwright's base `test` with our own fixtures.
@@ -21,7 +23,7 @@ exports.test = base.test.extend({
 
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
-    await loginPage.openLoginPage();
+  //  await loginPage.openLoginPage();
     await use(loginPage);
   },
 
@@ -40,13 +42,22 @@ exports.test = base.test.extend({
 
   productsPage: async ({ page }, use) => {
     const productsPage = new ProductsPage(page);
-    await productsPage.openProductsPage();
+   // await productsPage.openProductsPage();
     await use(productsPage);
   },
 
   cartPage: async ({ page }, use) => {
     const cartPage = new CartPage(page);
     await use(cartPage);
+  },
+
+  checkoutPage: async ({ page }, use) => {
+    const checkoutPage = new CheckoutPage(page);
+    await use(checkoutPage);
+  },
+  paymentPage: async ({ page }, use) => {
+    const paymentPage = new PaymentPage(page);
+    await use(paymentPage);
   },
 });
 

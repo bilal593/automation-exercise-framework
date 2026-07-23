@@ -1,5 +1,6 @@
 const { test, expect } = require('../../../src/fixtures/page.fixture');
 test('Test Case 12-A: Add Products and verify in cart page', async ({productsPage, cartPage})  => {
+    await productsPage.openProductsPage();
     await productsPage.addProductsToCardByIndex(0);
     await productsPage.clickContinueShopping();
     await productsPage.addProductsToCardByIndex(1);
@@ -19,7 +20,8 @@ test('Test Case 12-A: Add Products and verify in cart page', async ({productsPag
     expect(firstProductTotal).toContain('Rs.')
 });
 
-test.only('Test Case 17: Remove Products From Cart', async({productsPage,cartPage})=>{
+test('Test Case 17: Remove Products From Cart', async({productsPage,cartPage})=>{
+    await productsPage.openProductsPage();
     await productsPage.addProductsToCardByIndex(0);
     await productsPage.goToCartFromModal();
 
