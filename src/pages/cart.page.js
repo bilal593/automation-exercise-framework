@@ -11,6 +11,7 @@ class CartPage extends BasePage {
     //locators
     this.cartRows = page.locator('#cart_info_table tbody tr');
      this.cartIsEmpty = page.getByText('Cart is empty!');
+     this.checkoutBtn = page.getByText('Proceed To Checkout');
 
     }
     //methods
@@ -43,6 +44,9 @@ class CartPage extends BasePage {
     }
     async isCartEmpty(){
         return await this.cartIsEmpty.isVisible();
+    }
+    async proceedToCheckout(){
+        await this.checkoutBtn.click();
     }
 }
 module.exports = { CartPage };
