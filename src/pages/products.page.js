@@ -28,6 +28,22 @@ class ProductsPage extends BasePage {
     this.productsCards = page.locator('.product-image-wrapper');
     this.continueShoppingBtn = page.getByRole('button',{name:'Continue Shopping'});
     this.viewCartLink = page.getByRole('link',{name:'View Cart'});
+    //review box locators
+    this.reviewFormName = page.getByPlaceholder('Your Name');
+    this.reviewFormEmail = page.locator('#email');
+    this.reviewFormTextBox = page.getByPlaceholder('Add Review Here!');
+    this.reviewFormSubmitBtn = page.getByText('Submit');
+    this.formSubmittedMessage = page.getByText('Thank you for your review.');
+
+}
+async fillSubmitReviewForm(name,email,reviewText){
+    await this.reviewFormName.fill(name);
+    await this.reviewFormEmail.fill(email);
+    await this.reviewFormTextBox.fill(reviewText);
+    await this.reviewFormSubmitBtn.click();
+}
+async isReviewSubmitted(){
+    return this.formSubmittedMessage.isVisible();
 }
 
 async openProductsPage(){

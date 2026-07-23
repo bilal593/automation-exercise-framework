@@ -17,3 +17,9 @@ test('Test Case 12: Add Products in Cart', async({productsPage})=>{
     await productsPage.addProductsToCardByIndex(2);
     await productsPage.goToCartFromModal();
 });
+test.only('Test Case 21: Add review on product', async ({productsPage})  => {
+    await productsPage.openFirstProduct();
+    expect(await productsPage.isDetailsPageVisible()).toBe(true);
+    await productsPage.fillSubmitReviewForm('testname','testemail@yopmail.com','test review');
+    expect(await productsPage.isReviewSubmitted()).toBe(true);
+});
